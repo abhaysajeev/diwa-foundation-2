@@ -1,0 +1,7 @@
+node_modules/
+.vercel
+lqip.txt
+screenshots/
+uploads/
+*.zip
+.thumbnail

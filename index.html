@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+    html,body{background:#f5efe7;}
+    @keyframes diwaUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes diwaFade{from{opacity:0;}to{opacity:1;}}
+    @keyframes diwaZoom{from{transform:scale(1.1);}to{transform:scale(1);}}
+    /* ===== Responsive layout switch (cannot be expressed inline) ===== */
+    [data-layout="mobile"]{display:none;}
+    [data-layout="desktop"]{display:block;}
+    @media (max-width:899px){
+      [data-layout="mobile"]{display:block;}
+      [data-layout="desktop"]{display:none;}
+    }
+    /* ===== Wide-monitor scaling — priority: looks full up to ~32" (2560px) =====
+       Fluid via min()/max()/clamp(): each value is floored at the original
+       design number, so 1280–1920px screens render IDENTICALLY to before, and
+       only grow on wider displays — then cap so 4K never over-stretches.
+       !important is required to override the per-element inline styles. */
+    .dc-shell,
+    .dc-hero-inner   {max-width:min(1840px,max(1280px,85vw))!important;}
+    .dc-impact-grid  {max-width:min(1520px,max(1040px,74vw))!important;}
+    .dc-quote-card   {max-width:min(1360px,max(980px,66vw))!important;}
+    .dc-hero         {height:min(980px,max(760px,42vw))!important;}
+    .dc-hero-inner   {height:min(860px,max(640px,calc(42vw - 120px)))!important;}
+    .dc-hero-h1      {font-size:clamp(52px,3.4vw,74px)!important;}
+    .dc-hero-sub     {font-size:clamp(34px,2.2vw,46px)!important;}
+    .dc-stat         {font-size:clamp(46px,2.8vw,62px)!important;}
+    .dc-quote-text   {font-size:clamp(36px,2.3vw,50px)!important;}
+    /* ===== Hero blur-up (LQIP) ===== full HQ webp on top, tiny inline blurred
+       placeholder behind it so the hero paints instantly with zero network wait,
+       then resolves to full quality once the (preloaded) webp arrives. */
+    .dc-hero-bg{position:absolute;inset:0;animation:diwaZoom 1.8s ease-out both;
+      background-image:url('assets/hero.webp'),url('data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQBACdASogABIAPt1ep00opSOiMAgBEBuJQBdgBDvac0k1NqqKgJFaNHci5wAA/u1MiopsClCT7xhNWD9hN+zwYFvi1vg0z0jd4Y9ARkDYO+7fwiQsDSNz3TbMTgWC6QRQeEEuxzoEnjYyBRaev4AA');
+      background-size:cover,cover;background-repeat:no-repeat,no-repeat;
+      background-position:center calc(26% + 32px),center calc(26% + 32px);}
+  </style>
+</helmet>
+
+<div style="width:100%;">
+
+  <!-- ============================================================= -->
+  <!-- ============ MOBILE / SMALL-SCREEN NOTICE (< 900px) ========== -->
+  <!-- ============================================================= -->
+  <div data-layout="mobile">
+  <div style="min-height:100vh;background:#f5efe7;display:flex;align-items:center;justify-content:center;padding:32px 26px;font-family:'Poppins',sans-serif;">
+    <div style="width:100%;max-width:420px;text-align:center;animation:diwaUp .9s ease-out both;">
+
+      <img src="assets/logo.webp" alt="DIWA" style="width:84px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 2px 3px rgba(120,70,40,.14));" />
+
+      <div style="font-family:'Playfair Display',serif;font-weight:600;font-size:34px;letter-spacing:4px;color:#241c16;margin-top:18px;">DIWA</div>
+      <div style="font-family:'Poppins',sans-serif;font-weight:500;font-size:10px;letter-spacing:6px;color:#241c16;margin-top:5px;padding-left:6px;">FOUNDATION</div>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto 0;max-width:240px;">
+        <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(180,150,120,0) 0%,#cdb79e 100%);"></span>
+        <span style="width:7px;height:7px;border-radius:50%;background:#c98a64;flex:none;"></span>
+        <span style="flex:1;height:1px;background:linear-gradient(90deg,#cdb79e 0%,rgba(180,150,120,0) 100%);"></span>
+      </div>
+
+      <div style="margin:30px auto 0;width:64px;height:64px;border-radius:50%;background:#f7e2da;display:flex;align-items:center;justify-content:center;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a55b34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+
+      <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:28px;line-height:1.16;letter-spacing:-0.3px;color:#241c16;margin-top:24px;">Mobile View<br/>Currently Unavailable</h1>
+
+      <p style="font-family:'Poppins',sans-serif;font-weight:400;font-size:15px;line-height:1.6;color:#5e4f42;margin-top:14px;">Please visit on your desktop or laptop for the full experience.</p>
+
+    </div>
+  </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- ====================== DESKTOP LAYOUT ======================== -->
+  <!-- ============================================================= -->
+  <div data-layout="desktop">
+  <div style="width:100%;background:#f5efe7;font-family:'Poppins',sans-serif;overflow-x:hidden;">
+
+    <!-- ===================== HERO ===================== -->
+    <section data-screen-label="Hero (desktop)" class="dc-hero" style="position:relative;width:100%;height:760px;overflow:hidden;background:#f4ecdf;">
+      <div class="dc-hero-bg"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,239,231,0.97) 0%,rgba(245,239,231,0.95) 33%,rgba(245,239,231,0.68) 47%,rgba(245,239,231,0.24) 58%,rgba(245,239,231,0) 70%);"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,239,231,0.5) 0%,rgba(245,239,231,0) 16%);"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(180deg,rgba(243,236,225,0) 0%,rgba(243,236,225,0.65) 70%,#f3ece1 100%);"></div>
+
+      <header class="dc-shell" style="position:relative;z-index:5;max-width:1280px;margin:0 auto;padding:26px 48px 0;display:flex;align-items:center;justify-content:space-between;animation:diwaFade 1s ease-out both;">
+        <div style="display:flex;align-items:center;gap:13px;">
+          <img src="assets/logo.webp" alt="DIWA" style="width:64px;height:auto;display:block;" />
+          <div style="display:flex;flex-direction:column;align-items:center;line-height:1;">
+            <div style="font-family:'Playfair Display',serif;font-weight:600;font-size:36px;letter-spacing:4px;color:#241c16;">DIWA</div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:500;font-size:11px;letter-spacing:7px;color:#241c16;margin-top:4px;padding-left:6px;">FOUNDATION</div>
+            <div style="display:flex;align-items:center;gap:7px;margin-top:5px;">
+              <span style="width:26px;height:1px;background:#b9a489;"></span>
+              <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:9px;letter-spacing:3.5px;color:#3a2e24;">NGO</span>
+              <span style="width:26px;height:1px;background:#b9a489;"></span>
+            </div>
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:11px;letter-spacing:.5px;color:#5e4f42;margin-top:3px;">Women &amp; Child Welfare Centre</div>
+          </div>
+        </div>
+        <nav style="display:flex;align-items:center;gap:38px;">
+          <a href="About.dc.html" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:14.5px;letter-spacing:.4px;color:#2c2218;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;" style-hover="border-bottom:1.5px solid #a55b34;color:#a55b34;">About</a>
+          <a href="Programs.dc.html" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:14.5px;letter-spacing:.4px;color:#2c2218;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;" style-hover="border-bottom:1.5px solid #a55b34;color:#a55b34;">Programs</a>
+          <a href="#impact" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:14.5px;letter-spacing:.4px;color:#2c2218;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;" style-hover="border-bottom:1.5px solid #a55b34;color:#a55b34;">Impact</a>
+          <a href="Contact.dc.html" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:14.5px;letter-spacing:.4px;color:#2c2218;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;" style-hover="border-bottom:1.5px solid #a55b34;color:#a55b34;">Contact</a>
+          <a href="#" style="position:relative;display:inline-flex;align-items:center;gap:9px;font-family:'Poppins',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:1.4px;color:#fbf3ea;text-decoration:none;background:linear-gradient(177deg,#a8623d,#8c4c2c 55%,#7a3f25);padding:12px 26px;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,234,216,0.30),inset 0 0 0 1px rgba(116,58,33,0.40),0 1px 2px rgba(58,30,15,0.22),0 7px 16px -5px rgba(124,65,39,0.45);transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s cubic-bezier(.4,0,.2,1);" style-hover="transform:translateY(-2px)!important;box-shadow:inset 0 1px 0 rgba(255,238,222,0.36),inset 0 0 0 1px rgba(116,58,33,0.34),0 2px 4px rgba(58,30,15,0.24),0 12px 24px -7px rgba(124,65,39,0.55)!important;" style-active="transform:translateY(0)!important;box-shadow:inset 0 2px 5px rgba(58,26,12,0.45),inset 0 0 0 1px rgba(116,58,33,0.45),0 2px 5px -2px rgba(124,65,39,0.40)!important;">DONATE
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fbf3ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
+          </a>
+        </nav>
+      </header>
+
+      <div class="dc-hero-inner" style="position:relative;z-index:4;max-width:1280px;margin:0 auto;padding:0 48px 150px;height:calc(760px - 120px);display:flex;align-items:center;">
+        <div style="max-width:620px;margin-top:26px;">
+          <h1 class="dc-hero-h1" style="font-family:'Playfair Display',serif;font-weight:800;color:#241c16;font-size:52px;line-height:1.05;letter-spacing:-0.4px;animation:diwaUp 1s ease-out both;">Dear Ladies,<br/>You Are<br/>Not Alone.</h1>
+          <p class="dc-hero-sub" style="font-family:'Playfair Display',serif;font-style:normal;font-weight:700;color:#a55b34;font-size:34px;line-height:1.15;letter-spacing:-0.3px;margin-top:14px;animation:diwaUp 1s ease-out .12s both;">Together, We Rise.</p>
+
+          <div style="margin:26px 0 0 0;max-width:430px;height:1px;background:linear-gradient(90deg,rgba(180,150,120,0) 0%,#cdb79e 50%,rgba(180,150,120,0) 100%);animation:diwaFade 1.1s ease-out .2s both;"></div>
+
+          <p style="font-family:'Poppins',sans-serif;font-weight:400;font-size:19px;line-height:1.5;color:#3f352c;margin-top:24px;animation:diwaUp 1s ease-out .28s both;">Empowering women. Nurturing children.<br/>Transforming communities.</p>
+
+          <div style="display:flex;gap:18px;margin-top:34px;animation:diwaUp 1s ease-out .36s both;">
+            <button onClick="{{ noop }}" style="position:relative;display:inline-flex;align-items:center;justify-content:center;gap:13px;height:60px;padding:0 36px;border:none;border-radius:8px;cursor:pointer;background:linear-gradient(177deg,#a8623d,#8c4c2c 55%,#7a3f25);font-family:'Poppins',sans-serif;font-weight:600;font-size:13.5px;letter-spacing:1.8px;color:#fbf3ea;box-shadow:inset 0 1px 0 rgba(255,234,216,0.30),inset 0 0 0 1px rgba(116,58,33,0.40),0 1px 2px rgba(58,30,15,0.22),0 11px 26px -9px rgba(124,65,39,0.52);transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s cubic-bezier(.4,0,.2,1);" style-hover="transform:translateY(-2px)!important;box-shadow:inset 0 1px 0 rgba(255,238,222,0.36),inset 0 0 0 1px rgba(116,58,33,0.34),0 2px 4px rgba(58,30,15,0.24),0 18px 34px -12px rgba(124,65,39,0.62)!important;" style-active="transform:translateY(0)!important;box-shadow:inset 0 2px 5px rgba(58,26,12,0.45),inset 0 0 0 1px rgba(116,58,33,0.45),0 3px 8px -3px rgba(124,65,39,0.45)!important;">
+              SUPPORT OUR MISSION
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fbf3ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
+            </button>
+            <button onClick="{{ noop }}" style="position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:60px;padding:0 34px;border:1.5px solid #c19b78;border-radius:8px;cursor:pointer;background:linear-gradient(177deg,rgba(255,253,250,0.7),rgba(247,238,228,0.55));font-family:'Poppins',sans-serif;font-weight:600;font-size:13.5px;letter-spacing:1.8px;color:#5a3a26;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6),0 1px 2px rgba(90,55,30,0.10),0 8px 20px -10px rgba(124,65,39,0.30);transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s cubic-bezier(.4,0,.2,1),border-color .25s,background .25s;" style-hover="transform:translateY(-2px)!important;border-color:#a8693f!important;background:linear-gradient(177deg,rgba(255,255,255,0.9),rgba(247,235,224,0.72))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.7),0 2px 4px rgba(90,55,30,0.12),0 14px 26px -10px rgba(124,65,39,0.38)!important;" style-active="transform:translateY(0)!important;box-shadow:inset 0 2px 4px rgba(120,75,45,0.18),0 2px 6px -2px rgba(124,65,39,0.25)!important;">
+              BECOME A VOLUNTEER
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c4127" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.87 3.13-7 7-7s7 3.13 7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TORCHBEARER ===================== -->
+    <section data-screen-label="Torchbearer (desktop)" style="position:relative;background:#f3ece1;margin-top:-60px;padding:0 24px 56px;border-radius:50% 50% 0 0 / 90px 90px 0 0;">
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
+        <div style="margin-top:-58px;width:138px;height:138px;border-radius:50%;background:#f7f1e9;border:1px solid #e6d7c6;box-shadow:0 14px 32px rgba(120,70,40,.12);display:flex;align-items:center;justify-content:center;">
+          <img src="assets/logo.webp" alt="" style="width:92px;height:92px;object-fit:contain;object-position:center 72%;" />
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;letter-spacing:5px;color:#2c2218;margin-top:22px;text-align:center;white-space:nowrap;">A TORCHBEARER FOR WOMEN</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;letter-spacing:0.5px;color:#a55b34;margin-top:8px;text-align:center;white-space:nowrap;">From Charcoal to Red Carpet</div>
+      </div>
+    </section>
+
+    <!-- ===================== OUR IMPACT ===================== -->
+    <section id="impact" data-screen-label="Impact (desktop)" style="position:relative;background:#fffdfa;margin-top:0;padding:64px 24px 76px;">
+      <div data-reveal style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-weight:800;font-size:30px;letter-spacing:7px;color:#2c2218;">OUR IMPACT</div>
+        <div style="width:80px;height:1.5px;background:#c98a64;margin:16px auto 0;border-radius:2px;"></div>
+      </div>
+
+      <div class="dc-impact-grid" style="display:grid;grid-template-columns:repeat(4,1fr);max-width:1040px;margin:48px auto 0;">
+        <div data-reveal style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;border-right:1px solid #ece2d6;">
+          <img src="women_empowered.webp" alt="Women Empowered" loading="lazy" decoding="async" style="width:92px;height:92px;object-fit:contain;display:block;margin:14px auto 0;" />
+          <div data-count="500" class="dc-stat" style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:46px;color:#a8693f;margin-top:16px;letter-spacing:-0.5px;">500+</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:400;font-size:16px;line-height:1.35;color:#3a2e24;margin-top:8px;">Women<br/>Empowered</div>
+        </div>
+        <div data-reveal style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;border-right:1px solid #ece2d6;">
+          <img src="children_supported.webp" alt="Children Supported" loading="lazy" decoding="async" style="width:120px;height:120px;object-fit:contain;display:block;margin:0 auto;" />
+          <div data-count="1000" class="dc-stat" style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:46px;color:#a8693f;margin-top:16px;letter-spacing:-0.5px;">1000+</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:400;font-size:16px;line-height:1.35;color:#3a2e24;margin-top:8px;">Children<br/>Supported</div>
+        </div>
+        <div data-reveal style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;border-right:1px solid #ece2d6;">
+          <img src="community_programs.webp" alt="Community Programs" loading="lazy" decoding="async" style="width:120px;height:120px;object-fit:contain;display:block;margin:0 auto;" />
+          <div data-count="50" class="dc-stat" style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:46px;color:#a8693f;margin-top:16px;letter-spacing:-0.5px;">50+</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:400;font-size:16px;line-height:1.35;color:#3a2e24;margin-top:8px;">Community<br/>Programs</div>
+        </div>
+        <div data-reveal style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;">
+          <img src="last_one.webp" alt="Volunteers" loading="lazy" decoding="async" style="width:120px;height:120px;object-fit:contain;display:block;margin:0 auto;" />
+          <div data-count="100" class="dc-stat" style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:46px;color:#a8693f;margin-top:16px;letter-spacing:-0.5px;">100+</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:400;font-size:16px;line-height:1.35;color:#3a2e24;margin-top:8px;">Volunteers</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUOTE ===================== -->
+    <section data-screen-label="Quote (desktop)" style="background:#fffdfa;padding:0 24px 84px;">
+      <div data-reveal class="dc-quote-card" style="max-width:980px;margin:0 auto;background:#f7e2da;border-radius:24px;padding:26px 80px 44px;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-weight:800;font-size:96px;line-height:0;color:#d39079;height:52px;display:flex;align-items:flex-end;justify-content:center;">&#8220;</div>
+        <p class="dc-quote-text" style="font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:36px;line-height:1.36;color:#2c2218;">Every Woman Deserves the Opportunity to Rise, Shine and Walk Her Own Red Carpet.</p>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#cf7f63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-top:22px;"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer style="background:#2a211b;color:#e9ddd0;padding:26px 48px 16px;">
+      <div class="dc-shell" style="max-width:1280px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:48px;flex-wrap:wrap;">
+        <div style="max-width:380px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img src="assets/logo.webp" alt="" style="width:48px;height:auto;" />
+            <div style="font-family:'Playfair Display',serif;font-weight:600;font-size:26px;letter-spacing:3px;color:#f5ece1;">DIWA</div>
+          </div>
+          <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:14.5px;line-height:1.5;color:#c7b8a8;margin-top:11px;">Empowering women. Nurturing children. Transforming communities. A torchbearer for women — from charcoal to red carpet.</p>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+            <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(233,221,208,0.3);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d99a6c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+            <span><span style="display:block;font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:1.5px;color:#9c8b7a;">CALL US</span><span style="display:block;font-family:'Poppins',sans-serif;font-size:14px;color:#f0e6d9;margin-top:2px;">Reach our team</span></span>
+          </a>
+          <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+            <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(233,221,208,0.3);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="19" height="19" viewBox="0 0 24 24" fill="#d99a6c"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.17c-.25.69-1.43 1.32-1.97 1.4-.5.07-1.14.1-1.84-.12-.42-.13-.97-.31-1.66-.61-2.93-1.27-4.84-4.22-4.99-4.42-.15-.2-1.2-1.59-1.2-3.03 0-1.44.76-2.15 1.02-2.44.27-.29.59-.37.79-.37.2 0 .39.002.57.01.18.008.43-.07.67.51.25.6.84 2.06.91 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.29.77 1.27 1.65 2.06 1.14 1.02 2.1 1.33 2.39 1.48.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.69-.18 1.38Z"/></svg></span>
+            <span><span style="display:block;font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:1.5px;color:#9c8b7a;">WHATSAPP</span><span style="display:block;font-family:'Poppins',sans-serif;font-size:14px;color:#f0e6d9;margin-top:2px;">Message us</span></span>
+          </a>
+          <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+            <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(233,221,208,0.3);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d99a6c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+            <span><span style="display:block;font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:1.5px;color:#9c8b7a;">EMAIL US</span><span style="display:block;font-family:'Poppins',sans-serif;font-size:14px;color:#f0e6d9;margin-top:2px;">Write to us</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="dc-shell" style="max-width:1280px;margin:14px auto 0;padding-top:12px;border-top:1px solid rgba(233,221,208,0.14);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+        <div style="font-family:'Poppins',sans-serif;font-size:12.5px;color:#9c8b7a;">© 2026 DIWA Foundation NGO · Women &amp; Child Welfare Centre</div>
+      </div>
+    </footer>
+
+  </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1024}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { noop: () => {}, toggleMenu: () => {} };
+  }
+  componentDidMount() {
+    const root = this.el || document;
+
+    // ---- scroll reveal (both layouts; hidden ones fire when shown) ----
+    const els = root.querySelectorAll('[data-reveal]');
+    els.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(22px)';
+      el.style.transition = 'opacity .75s ease-out, transform .75s ease-out';
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    els.forEach((el) => io.observe(el));
+
+    // ---- count-up stats (both layouts) ----
+    const counters = root.querySelectorAll('[data-count]');
+    counters.forEach((el) => { el.textContent = '0+'; });
+    const countIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        const dur = 1700;
+        const t0 = Date.now();
+        const iv = setInterval(() => {
+          const p = Math.min((Date.now() - t0) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(eased * target) + '+';
+          if (p >= 1) clearInterval(iv);
+        }, 32);
+        countIO.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => countIO.observe(el));
+  }
+}
+</script>
+</body>
+</html>

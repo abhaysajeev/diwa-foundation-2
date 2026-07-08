@@ -1,0 +1,12 @@
+screenshots
+uploads
+*.zip
+.thumbnail
+*.dc.html
+*.png
+node_modules
+package.json
+package-lock.json
+convert-assets.js
+hero-hq.js
+lqip.txt
