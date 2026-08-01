@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+    html,body{background:#f5efe7;}
+    @keyframes diwaUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes diwaFade{from{opacity:0;}to{opacity:1;}}
+    [data-layout="mobile"]{display:none;}
+    [data-layout="desktop"]{display:block;}
+    @media (max-width:899px){
+      [data-layout="mobile"]{display:block;}
+      [data-layout="desktop"]{display:none;}
+    }
+    /* ===== Wide-monitor scaling, floored at this page's own base values ===== */
+    .dc-shell        {max-width:min(1840px,max(1280px,85vw))!important;}
+    .dc-content      {max-width:min(1080px,max(760px,60vw))!important;}
+    .dc-programs-grid{max-width:min(1520px,max(1040px,74vw))!important;}
+    .dc-title-h1     {font-size:clamp(42px,3vw,58px)!important;}
+  </style>
+</helmet>
+
+<div style="width:100%;">
+
+  <!-- ============================================================= -->
+  <!-- ============ MOBILE / SMALL-SCREEN NOTICE (< 900px) ========== -->
+  <!-- ============================================================= -->
+  <div data-layout="mobile">
+  <div style="min-height:100vh;background:#f5efe7;display:flex;align-items:center;justify-content:center;padding:32px 26px;font-family:'Poppins',sans-serif;">
+    <div style="width:100%;max-width:420px;text-align:center;animation:diwaUp .9s ease-out both;">
+      <img src="assets/logo.webp" alt="DIWA" style="width:84px;height:auto;display:block;margin:0 auto;" />
+      <div style="font-family:'Playfair Display',serif;font-weight:600;font-size:34px;letter-spacing:4px;color:#241c16;margin-top:18px;">DIWA</div>
+      <div style="font-family:'Poppins',sans-serif;font-weight:500;font-size:10px;letter-spacing:6px;color:#241c16;margin-top:5px;padding-left:6px;">FOUNDATION</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto 0;max-width:240px;">
+        <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(180,150,120,0) 0%,#b8c49c 100%);"></span>
+        <span style="width:7px;height:7px;border-radius:50%;background:#86b85a;flex:none;"></span>
+        <span style="flex:1;height:1px;background:linear-gradient(90deg,#b8c49c 0%,rgba(180,150,120,0) 100%);"></span>
+      </div>
+      <div style="margin:30px auto 0;width:64px;height:64px;border-radius:50%;background:#e7f0d9;display:flex;align-items:center;justify-content:center;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:28px;line-height:1.16;letter-spacing:-0.3px;color:#241c16;margin-top:24px;">Mobile View<br/>Currently Unavailable</h1>
+      <p style="font-family:'Poppins',sans-serif;font-weight:400;font-size:15px;line-height:1.6;color:#5e4f42;margin-top:14px;">Please visit on your desktop or laptop for the full experience.</p>
+    </div>
+  </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- ====================== DESKTOP LAYOUT ======================== -->
+  <!-- ============================================================= -->
+  <div data-layout="desktop">
+  <div style="width:100%;background:#f5efe7;font-family:'Poppins',sans-serif;overflow-x:hidden;">
+
+    <!-- ===================== NAV ===================== -->
+    <div style="background:#f5efe7;border-bottom:1px solid #ece2d6;">
+      <header class="dc-shell" style="max-width:1280px;margin:0 auto;padding:22px 48px;display:flex;align-items:center;justify-content:space-between;animation:diwaFade .8s ease-out both;">
+        <a href="index.html" style="display:flex;align-items:center;gap:13px;text-decoration:none;">
+          <img src="assets/logo.webp" alt="DIWA" style="width:56px;height:auto;display:block;" />
+          <div style="display:flex;flex-direction:column;align-items:center;line-height:1;">
+            <div style="font-family:'Playfair Display',serif;font-weight:600;font-size:30px;letter-spacing:3.5px;color:#241c16;">DIWA</div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:500;font-size:9.5px;letter-spacing:6px;color:#241c16;margin-top:3px;padding-left:5px;">FOUNDATION</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+              <span style="width:22px;height:1px;background:#a7b587;"></span>
+              <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:8px;letter-spacing:3px;color:#3a2e24;">NGO</span>
+              <span style="width:22px;height:1px;background:#a7b587;"></span>
+            </div>
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:10px;letter-spacing:.4px;color:#5e4f42;margin-top:2px;">Women &amp; Child Welfare Centre</div>
+          </div>
+        </a>
+        <nav style="display:flex;align-items:center;gap:38px;">
+          <a href="About.dc.html" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:14.5px;letter-spacing:.4px;color:#2c2218;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;" style-hover="border-bottom:1.5px solid #4f8a2a;color:#4f8a2a;">About</a>
+          <a href="Programs.dc.html" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:14.5px;letter-spacing:.4px;color:#4f8a2a;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid #4f8a2a;">Programs</a>
+          <a href="Gallery.dc.html" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:14.5px;letter-spacing:.4px;color:#2c2218;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;" style-hover="border-bottom:1.5px solid #4f8a2a;color:#4f8a2a;">Gallery</a>
+          <a href="index.html#impact" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:14.5px;letter-spacing:.4px;color:#2c2218;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;" style-hover="border-bottom:1.5px solid #4f8a2a;color:#4f8a2a;">Impact</a>
+          <a href="Contact.dc.html" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:14.5px;letter-spacing:.4px;color:#2c2218;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;" style-hover="border-bottom:1.5px solid #4f8a2a;color:#4f8a2a;">Contact</a>
+          <a href="#" style="position:relative;display:inline-flex;align-items:center;gap:9px;font-family:'Poppins',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:1.4px;color:#fbf3ea;text-decoration:none;background:linear-gradient(177deg,#63a531,#4f8a27 55%,#437620);padding:12px 26px;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,234,216,0.30),inset 0 0 0 1px rgba(45,85,22,0.40),0 1px 2px rgba(58,30,15,0.22),0 7px 16px -5px rgba(55,110,28,0.45);transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s cubic-bezier(.4,0,.2,1);" style-hover="transform:translateY(-2px)!important;box-shadow:inset 0 1px 0 rgba(255,238,222,0.36),inset 0 0 0 1px rgba(45,85,22,0.34),0 2px 4px rgba(58,30,15,0.24),0 12px 24px -7px rgba(55,110,28,0.55)!important;" style-active="transform:translateY(0)!important;box-shadow:inset 0 2px 5px rgba(58,26,12,0.45),inset 0 0 0 1px rgba(45,85,22,0.45),0 2px 5px -2px rgba(55,110,28,0.40)!important;">DONATE
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fbf3ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
+          </a>
+        </nav>
+      </header>
+    </div>
+
+    <!-- ===================== PAGE TITLE ===================== -->
+    <section style="position:relative;background:#f3ece1;padding:64px 24px 96px;text-align:center;border-radius:0 0 50% 50% / 0 0 70px 70px;">
+      <div data-reveal>
+        <span style="display:inline-block;padding:7px 20px;border:1px solid #86b85a;border-radius:999px;font-family:'Poppins',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:2.5px;color:#4f8a2a;">WHAT WE DO</span>
+        <h1 class="dc-title-h1" style="font-family:'Playfair Display',serif;font-weight:800;color:#241c16;font-size:46px;line-height:1.12;letter-spacing:-0.3px;margin-top:22px;">Our Programs</h1>
+        <p class="dc-content" style="max-width:560px;margin:14px auto 0;font-family:'Poppins',sans-serif;font-weight:400;font-size:16px;line-height:1.6;color:#5e4f42;">Two pillars of care — supporting women through crisis, and giving children the foundation to thrive.</p>
+      </div>
+    </section>
+
+    <!-- ===================== SUPPORT FOR WOMEN IN CRISIS ===================== -->
+    <section style="position:relative;background:#fffdfa;margin-top:-40px;padding:64px 24px 20px;border-radius:50% 50% 0 0 / 50px 50px 0 0;">
+      <div data-reveal class="dc-content" style="max-width:840px;margin:0 auto;">
+        <h2 style="font-family:'Playfair Display',serif;font-weight:800;font-size:30px;letter-spacing:-0.2px;color:#241c16;text-align:center;">Support for Women in Crisis</h2>
+        <div style="width:64px;height:1.5px;background:#86b85a;margin:16px auto 40px;border-radius:2px;"></div>
+
+        <div data-reveal style="display:flex;align-items:flex-start;gap:22px;padding:20px 0;border-bottom:1px solid #ece2d6;">
+          <span style="width:54px;height:54px;border-radius:50%;background:#e7f0d9;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:#241c16;">Mental Health &amp; Counseling</div>
+            <p style="font-family:'Poppins',sans-serif;font-weight:400;font-size:15px;line-height:1.6;color:#5e4f42;margin-top:6px;">Confidential individual and group counseling to help women navigate and overcome life's hardest chapters.</p>
+          </div>
+        </div>
+
+        <div data-reveal style="display:flex;align-items:flex-start;gap:22px;padding:20px 0;border-bottom:1px solid #ece2d6;">
+          <span style="width:54px;height:54px;border-radius:50%;background:#e7f0d9;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:#241c16;">Crisis Intervention &amp; Shelter</div>
+            <p style="font-family:'Poppins',sans-serif;font-weight:400;font-size:15px;line-height:1.6;color:#5e4f42;margin-top:6px;">Immediate assistance, safe housing, and essential resources for women escaping violence or dire situations.</p>
+          </div>
+        </div>
+
+        <div data-reveal style="display:flex;align-items:flex-start;gap:22px;padding:20px 0;">
+          <span style="width:54px;height:54px;border-radius:50%;background:#e7f0d9;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:#241c16;">Legal Aid &amp; Advocacy</div>
+            <p style="font-family:'Poppins',sans-serif;font-weight:400;font-size:15px;line-height:1.6;color:#5e4f42;margin-top:6px;">Access to legal support and advocacy so every woman can pursue justice and protection under the law.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHILD DEVELOPMENT & EDUCATION ===================== -->
+    <section style="position:relative;background:#f3ece1;margin-top:56px;padding:64px 24px;border-radius:50% 50% 0 0 / 60px 60px 0 0;">
+      <div data-reveal class="dc-content" style="max-width:840px;margin:0 auto;">
+        <h2 style="font-family:'Playfair Display',serif;font-weight:800;font-size:30px;letter-spacing:-0.2px;color:#241c16;text-align:center;">Child Development &amp; Education</h2>
+        <div style="width:64px;height:1.5px;background:#86b85a;margin:16px auto 40px;border-radius:2px;"></div>
+
+        <div data-reveal style="display:flex;align-items:flex-start;gap:22px;padding:20px 0;border-bottom:1px solid rgba(120,150,90,0.18);">
+          <span style="width:54px;height:54px;border-radius:50%;background:#fffdfa;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:#241c16;">Early Childhood Education</div>
+            <p style="font-family:'Poppins',sans-serif;font-weight:400;font-size:15px;line-height:1.6;color:#5e4f42;margin-top:6px;">A strong educational foundation for young children through quality early learning programs.</p>
+          </div>
+        </div>
+
+        <div data-reveal style="display:flex;align-items:flex-start;gap:22px;padding:20px 0;border-bottom:1px solid rgba(120,150,90,0.18);">
+          <span style="width:54px;height:54px;border-radius:50%;background:#fffdfa;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:#241c16;">After-School Enrichment</div>
+            <p style="font-family:'Poppins',sans-serif;font-weight:400;font-size:15px;line-height:1.6;color:#5e4f42;margin-top:6px;">Engaging activities that promote learning, creativity, and personal growth beyond the classroom.</p>
+          </div>
+        </div>
+
+        <div data-reveal style="display:flex;align-items:flex-start;gap:22px;padding:20px 0;">
+          <span style="width:54px;height:54px;border-radius:50%;background:#fffdfa;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+          <div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:17px;color:#241c16;">Nutritional Support</div>
+            <p style="font-family:'Poppins',sans-serif;font-weight:400;font-size:15px;line-height:1.6;color:#5e4f42;margin-top:6px;">Educational programs for families on healthy eating, so every child grows up strong and well-nourished.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OUR PROJECTS ===================== -->
+    <section style="position:relative;background:#fffdfa;padding:76px 24px;">
+      <div data-reveal style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-weight:800;font-size:28px;letter-spacing:5px;color:#2c2218;">OUR PROJECTS</div>
+        <div style="width:70px;height:1.5px;background:#86b85a;margin:14px auto 0;border-radius:2px;"></div>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:18px;color:#4f8a2a;margin-top:12px;">Together, we impact our nation.</p>
+      </div>
+
+      <div class="dc-programs-grid" style="display:grid;grid-template-columns:repeat(4,1fr);max-width:1040px;margin:48px auto 0;">
+        <div data-reveal style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px;border-right:1px solid #ece2d6;">
+          <span style="width:66px;height:66px;border-radius:50%;background:#e7f0d9;display:flex;align-items:center;justify-content:center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:15.5px;color:#241c16;margin-top:16px;">Women in Crisis</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13.5px;line-height:1.5;color:#5e4f42;margin-top:8px;">Confidential counseling, safe housing and legal aid, reachable through our helpline.</div>
+        </div>
+        <div data-reveal style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px;border-right:1px solid #ece2d6;">
+          <span style="width:66px;height:66px;border-radius:50%;background:#e7f0d9;display:flex;align-items:center;justify-content:center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+          <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:15.5px;color:#241c16;margin-top:16px;">Women Skill Development</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13.5px;line-height:1.5;color:#5e4f42;margin-top:8px;">Vocational and soft-skills training matched to real local demand and mentorship.</div>
+        </div>
+        <div data-reveal style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px;border-right:1px solid #ece2d6;">
+          <span style="width:66px;height:66px;border-radius:50%;background:#e7f0d9;display:flex;align-items:center;justify-content:center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></svg></span>
+          <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:15.5px;color:#241c16;margin-top:16px;">Women Entrepreneurship Support</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13.5px;line-height:1.5;color:#5e4f42;margin-top:8px;">Mentorship, micro-finance guidance, and exhibitions to launch new businesses.</div>
+        </div>
+        <div data-reveal style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px;">
+          <span style="width:66px;height:66px;border-radius:50%;background:#e7f0d9;display:flex;align-items:center;justify-content:center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4f8a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275z"/></svg></span>
+          <div style="font-family:'Poppins',sans-serif;font-weight:600;font-size:15.5px;color:#241c16;margin-top:16px;">Child Skill Development</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13.5px;line-height:1.5;color:#5e4f42;margin-top:8px;">Tutoring, workshops, and family involvement to nurture every child's progress.</div>
+        </div>
+      </div>
+
+      <p data-reveal style="text-align:center;font-family:'Poppins',sans-serif;font-weight:400;font-size:14.5px;color:#5e4f42;margin-top:44px;">We make sure that every woman and child has access to education, healthcare, and other basic needs.</p>
+    </section>
+
+    <!-- ===================== SISTER INITIATIVE — SHEDIGITAL ===================== -->
+    <section style="background:#fffdfa;padding:0 24px 90px;">
+      <div data-reveal class="dc-content" style="max-width:920px;margin:0 auto;border:1px solid #d8e4c8;border-radius:20px;padding:40px 44px;">
+        <span style="display:inline-block;padding:6px 16px;border:1px solid #86b85a;border-radius:999px;font-family:'Poppins',sans-serif;font-weight:500;font-size:10.5px;letter-spacing:2px;color:#4f8a2a;">SISTER INITIATIVE</span>
+        <h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:24px;color:#241c16;margin-top:16px;">Diwa Empowering Women</h3>
+        <p style="font-family:'Poppins',sans-serif;font-weight:400;font-size:15.5px;line-height:1.65;color:#3f352c;margin-top:12px;max-width:680px;">A skilling platform supported by DIWA Foundation, offering soft-skills training, certified job-oriented courses, entrepreneurial support, leadership development, and digital upskilling — built for women job-seekers, homemakers, and beginner entrepreneurs.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+          <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:12px;letter-spacing:.3px;color:#4f8a2a;background:#e7f0d9;padding:8px 16px;border-radius:999px;">Digital Skills</span>
+          <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:12px;letter-spacing:.3px;color:#4f8a2a;background:#e7f0d9;padding:8px 16px;border-radius:999px;">Social Media Management</span>
+          <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:12px;letter-spacing:.3px;color:#4f8a2a;background:#e7f0d9;padding:8px 16px;border-radius:999px;">MS Office &amp; AI Tools</span>
+          <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:12px;letter-spacing:.3px;color:#4f8a2a;background:#e7f0d9;padding:8px 16px;border-radius:999px;">Entrepreneurship</span>
+          <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:12px;letter-spacing:.3px;color:#4f8a2a;background:#e7f0d9;padding:8px 16px;border-radius:999px;">Leadership</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer style="background:#20291a;color:#e9ddd0;padding:26px 48px 16px;">
+      <div class="dc-shell" style="max-width:1280px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:48px;flex-wrap:wrap;">
+        <div style="max-width:380px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img src="assets/logo.webp" alt="" style="width:48px;height:auto;" />
+            <div style="font-family:'Playfair Display',serif;font-weight:600;font-size:26px;letter-spacing:3px;color:#f5ece1;">DIWA</div>
+          </div>
+          <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:14.5px;line-height:1.5;color:#c7b8a8;margin-top:11px;">Empowering women. Nurturing children. Transforming communities. A torchbearer for women — from charcoal to red carpet.</p>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+            <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(233,221,208,0.3);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fbf6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+            <span><span style="display:block;font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:1.5px;color:#9c8b7a;">CALL US</span><span style="display:block;font-family:'Poppins',sans-serif;font-size:14px;color:#f0e6d9;margin-top:2px;">Reach our team</span></span>
+          </a>
+          <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+            <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(233,221,208,0.3);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="19" height="19" viewBox="0 0 24 24" fill="#8fbf6a"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.17c-.25.69-1.43 1.32-1.97 1.4-.5.07-1.14.1-1.84-.12-.42-.13-.97-.31-1.66-.61-2.93-1.27-4.84-4.22-4.99-4.42-.15-.2-1.2-1.59-1.2-3.03 0-1.44.76-2.15 1.02-2.44.27-.29.59-.37.79-.37.2 0 .39.002.57.01.18.008.43-.07.67.51.25.6.84 2.06.91 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.29.77 1.27 1.65 2.06 1.14 1.02 2.1 1.33 2.39 1.48.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.69-.18 1.38Z"/></svg></span>
+            <span><span style="display:block;font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:1.5px;color:#9c8b7a;">WHATSAPP</span><span style="display:block;font-family:'Poppins',sans-serif;font-size:14px;color:#f0e6d9;margin-top:2px;">Message us</span></span>
+          </a>
+          <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+            <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(233,221,208,0.3);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fbf6a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+            <span><span style="display:block;font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:1.5px;color:#9c8b7a;">EMAIL US</span><span style="display:block;font-family:'Poppins',sans-serif;font-size:14px;color:#f0e6d9;margin-top:2px;">Write to us</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="dc-shell" style="max-width:1280px;margin:14px auto 0;padding-top:12px;border-top:1px solid rgba(233,221,208,0.14);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+        <div style="font-family:'Poppins',sans-serif;font-size:12.5px;color:#9c8b7a;">© 2026 DIWA Foundation NGO · Women &amp; Child Welfare Centre</div>
+      </div>
+    </footer>
+
+  </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1024}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { noop: () => {} };
+  }
+  componentDidMount() {
+    const root = this.el || document;
+    const els = root.querySelectorAll('[data-reveal]');
+    els.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(22px)';
+      el.style.transition = 'opacity .75s ease-out, transform .75s ease-out';
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    els.forEach((el) => io.observe(el));
+  }
+}
+</script>
+</body>
+</html>

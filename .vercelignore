@@ -9,4 +9,7 @@ package.json
 package-lock.json
 convert-assets.js
 hero-hq.js
+process-new-assets.js
 lqip.txt
+*.jpeg
+new_background.PNG
